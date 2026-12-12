@@ -1,0 +1,9 @@
+[submodule "study-aids/notes-solutions"]
+	path = study-aids/notes-solutions
+	url = https://github.com/chirag127/oriz-ncert.git
+[submodule "study-aids/flashcards"]
+	path = study-aids/flashcards
+	url = https://github.com/chirag127/oriz-quiz.git
+[submodule "study-aids/learning"]
+	path = study-aids/learning
+	url = https://github.com/chirag127/oriz-learning.git
