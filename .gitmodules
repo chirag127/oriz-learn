@@ -1,9 +1,9 @@
-[submodule "study-aids/notes-solutions"]
-	path = study-aids/notes-solutions
+[submodule "subs/oriz-learn-study-aids-notes-solutions"]
+	path = subs/oriz-learn-study-aids-notes-solutions
 	url = https://github.com/chirag127/oriz-learn-study-aids-notes-solutions.git
-[submodule "study-aids/flashcards"]
-	path = study-aids/flashcards
+[submodule "subs/oriz-learn-study-aids-flashcards"]
+	path = subs/oriz-learn-study-aids-flashcards
 	url = https://github.com/chirag127/oriz-learn-study-aids-flashcards.git
-[submodule "study-aids/learning"]
-	path = study-aids/learning
+[submodule "subs/oriz-learn-study-aids-learning"]
+	path = subs/oriz-learn-study-aids-learning
 	url = https://github.com/chirag127/oriz-learn-study-aids-learning.git
