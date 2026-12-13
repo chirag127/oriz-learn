@@ -1,0 +1,25 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+
+const areas = [
+  { name: 'Flashcards', repo: 'oriz-learn-study-aids-flashcards', about: 'Spaced-repetition flashcards for quick revision.' },
+  { name: 'Learning', repo: 'oriz-learn-study-aids-learning', about: 'Quizzes and NCERT-based learning material.' },
+  { name: 'Notes and solutions', repo: 'oriz-learn-study-aids-notes-solutions', about: 'Study notes and worked solutions.' },
+];
+---
+
+<BaseLayout title="Learn: study aids">
+  <main class="mx-auto w-full max-w-4xl px-4 py-8">
+    <h1 class="text-3xl font-bold tracking-tight">Learn</h1>
+    <p class="mt-2 text-lg text-muted-foreground">Study aids, grouped by type. Each type is its own repo.</p>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+      {areas.map((a) => (
+        <li class="rounded-lg border p-4">
+          <h2 class="text-xl font-semibold">{a.name}</h2>
+          <p class="text-muted-foreground">{a.about}</p>
+          <a class="underline underline-offset-4" href={`https://github.com/chirag127/${a.repo}`}>{a.repo}</a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</BaseLayout>
