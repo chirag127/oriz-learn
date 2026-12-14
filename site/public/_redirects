@@ -1,0 +1,9 @@
+# Old study-aids and apps paths end at /learn/. Splat keeps the rule count low.
+/learn/study-aids/learning/* /learn/:splat 301
+/learn/study-aids/learning /learn/ 301
+/learn/study-aids/* /learn/:splat 301
+/learn/study-aids /learn/ 301
+/apps/learning/* /learn/:splat 301
+/apps/learning /learn/ 301
+/learning/* /learn/:splat 301
+/learning /learn/ 301
