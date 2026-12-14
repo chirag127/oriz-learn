@@ -1,0 +1,26 @@
+{
+  "$schema": "https://oriz.in/oriz.schema.json",
+  "name": "Learn",
+  "path": "/learn/",
+  "category": "learn",
+  "description": "Learning content for ORIZ. Public.",
+  "status": "live",
+  "icon": "folder",
+  "items": [
+    {
+      "name": "study aids flashcards",
+      "path": "/learn/study-aids-flashcards/",
+      "status": "live"
+    },
+    {
+      "name": "study aids learning",
+      "path": "/learn/study-aids-learning/",
+      "status": "live"
+    },
+    {
+      "name": "study aids notes solutions",
+      "path": "/learn/study-aids-notes-solutions/",
+      "status": "live"
+    }
+  ]
+}
