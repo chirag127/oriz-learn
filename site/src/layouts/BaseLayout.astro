@@ -1,19 +1,12 @@
 ---
 import '~/styles/global.css';
-import Base from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
+import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
+import { footer, header, sidebar } from '~/lib/nav';
 
 interface Props { title?: string; description?: string }
-const { title = 'Learn', description = 'ORIZ learn hub: study aids, flashcards, notes and solutions.' } = Astro.props;
-const nav = [
-  { label: 'Learn', href: '/learn/' },
-  { label: 'All tools', href: '/tools/' },
-];
+const { title = 'Learn', description = 'Oriz Learn: NCERT books, flashcards, mock tests and study tools.' } = Astro.props;
 ---
 
-<Base title={title} description={description} siteName="ORIZ Learn" siteUrl="https://oriz.in" jsonLd={[]}>
-  <Header slot="header" name="ORIZ Learn" homeHref="/learn/" section="Learn" nav={nav} />
+<PageFrame title={title} description={description} siteName="Oriz Learn" siteUrl="https://oriz.in" jsonLd={[]} header={header} sidebar={sidebar} footer={footer}>
   <slot />
-  <Footer slot="footer" name="ORIZ Learn" blurb="Free study aids." sectionTitle="Learn" links={nav} toolsTitle="Study aids" tools={[]} more={[]} credit="Study material is for revision, not a substitute for your syllabus." />
-</Base>
+</PageFrame>

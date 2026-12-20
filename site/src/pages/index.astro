@@ -1,27 +1,25 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import { books, cards, practice, studyTools } from '~/lib/nav';
 
-const areas = [
-  { name: 'NCERT textbooks', href: '/learn/ncert/', about: 'Official chapter PDFs for Classes 1 to 12, with reading progress saved on your device.' },
-  { name: 'Mock tests', href: '/learn/mock-tests/', about: 'Timed multiple-choice tests built from NCERT chapters.' },
-  { name: 'Flashcards', href: '/learn/flashcards/', about: 'Spaced-repetition flashcards for quick revision.' },
-  { name: 'Chapter explainers', href: '/learn/explainers/', about: 'Short revision notes for key chapters.' },
-  { name: 'Short answer checker', href: '/learn/short-answer/', about: 'Check a written answer against key points.' },
-  { name: 'Progress', href: '/learn/progress/', about: 'Your streak, chapters and test scores. Stored in this browser.' },
+const count = books.length;
+const groups = [
+  { id: 'books', title: 'Books', items: cards.slice(0, count) },
+  { id: 'practice', title: 'Practice', items: cards.slice(count, count + practice.length) },
+  { id: 'study-tools', title: 'Study tools', items: cards.slice(count + practice.length, count + practice.length + studyTools.length) },
 ];
 ---
 
 <BaseLayout title="Learn: NCERT books, quizzes and mock tests" description="Free NCERT textbook links, quizzes, flashcards and timed mock tests. Everything runs in your browser.">
-  <main class="mx-auto w-full max-w-4xl px-4 py-8">
-    <h1 class="text-3xl font-bold tracking-tight">Learn</h1>
-    <p class="mt-2 text-lg text-muted-foreground">NCERT books, quizzes, flashcards and mock tests. Free, and your progress stays on your device.</p>
-    <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-      {areas.map((a) => (
-        <li class="rounded-lg border p-4">
-          <h2 class="text-xl font-semibold"><a class="underline underline-offset-4" href={a.href}>{a.name}</a></h2>
-          <p class="text-muted-foreground">{a.about}</p>
-        </li>
-      ))}
-    </ul>
-  </main>
+  <h1 class="text-3xl font-bold tracking-tight">Learn</h1>
+  <p class="mt-2 text-lg text-muted-foreground">NCERT books, quizzes, flashcards and mock tests. Free, and your progress stays on your device.</p>
+  {
+    groups.map((g) => (
+      <section aria-labelledby={g.id} class="mt-8">
+        <h2 id={g.id} class="mb-3 text-xl font-semibold">{g.title}</h2>
+        <CardGrid items={g.items} label={g.title} />
+      </section>
+    ))
+  }
 </BaseLayout>
