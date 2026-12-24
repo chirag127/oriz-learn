@@ -12,12 +12,12 @@ const groups = [
 ---
 
 <BaseLayout title="Learn: NCERT books, quizzes and mock tests" description="Free NCERT textbook links, quizzes, flashcards and timed mock tests. Everything runs in your browser.">
-  <h1 class="text-3xl font-bold tracking-tight">Learn</h1>
-  <p class="mt-2 text-lg text-muted-foreground">NCERT books, quizzes, flashcards and mock tests. Free, and your progress stays on your device.</p>
+  <h1 class="text-3xl font-bold tracking-tight text-balance break-words">Learn</h1>
+  <p class="oriz-reading mt-2 max-w-prose text-muted-foreground">NCERT books, quizzes, flashcards and mock tests. Free, and your progress stays on your device.</p>
   {
     groups.map((g) => (
       <section aria-labelledby={g.id} class="mt-8">
-        <h2 id={g.id} class="mb-3 text-xl font-semibold">{g.title}</h2>
+        <h2 id={g.id} class="mb-3 scroll-mt-6 text-xl font-semibold text-balance break-words">{g.title}</h2>
         <CardGrid items={g.items} label={g.title} />
       </section>
     ))

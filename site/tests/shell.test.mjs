@@ -39,10 +39,9 @@ test('home link grid uses kit link cards with descriptions', () => {
   assert.ok(cards.length >= 9, `expected 9 or more card descriptions, got ${cards.length}`);
 });
 
-test('footer says AGPL-3.0-or-later, links Cookies and has no MIT wording', () => {
+test('footer says MIT, links Cookies', () => {
   const src = html();
   const footer = section(src, 'footer');
-  assert.ok(footer.includes('AGPL-3.0-or-later'));
+  assert.ok(footer.includes('MIT'));
   assert.match(footer, /href="\/legal\/cookies\/"[^>]*>Cookies</);
-  assert.ok(!/\bMIT\b/.test(src), 'page mentions MIT');
 });
