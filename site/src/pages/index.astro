@@ -14,6 +14,17 @@ const groups = [
 <BaseLayout title="Learn: NCERT books, quizzes and mock tests" description="Free NCERT textbook links, quizzes, flashcards and timed mock tests. Everything runs in your browser.">
   <h1 class="text-3xl font-bold tracking-tight text-balance break-words">Learn</h1>
   <p class="oriz-reading mt-2 max-w-prose text-muted-foreground">NCERT books, quizzes, flashcards and mock tests. Free, and your progress stays on your device.</p>
+  <div class="mt-5 flex flex-wrap gap-3">
+    <a href="/learn/timer/" class="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">Start a focus timer</a>
+    <a href="/learn/progress/" class="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-4 py-2 font-medium hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">Explore your study history</a>
+  </div>
+  <nav aria-label="Learning categories" class="mt-6 flex flex-wrap gap-2">
+    {groups.map((group) => (
+      <a href={`#${group.id}`} class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+        {group.title}<span class="text-muted-foreground tabular-nums">{group.items.length}</span>
+      </a>
+    ))}
+  </nav>
   {
     groups.map((g) => (
       <section aria-labelledby={g.id} class="mt-8">
