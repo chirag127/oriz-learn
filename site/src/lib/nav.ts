@@ -1,5 +1,5 @@
 // One list of the Learn pages. The header, sidebar, footer and home cards all read it.
-import type { FooterProps, HeaderProps, LinkCardItem, NavItem, SidebarProps } from '@chirag127/oriz-shell';
+import type { FooterProps, HeaderProps, LinkCardItem, NavItem, SidebarProps } from '@chirag127/oriz-astro';
 
 export interface Page extends NavItem { description: string }
 
@@ -36,12 +36,17 @@ export const sidebar: SidebarProps = {
 export const header: HeaderProps = {
   name: 'Oriz Learn',
   homeHref: '/learn/',
-  section: 'Learn',
   nav: [home, ...nav(books), practice[1], practice[0]].map(({ label, href }) => ({ label, href })),
   tools: [...nav(practice), ...nav(studyTools), { label: 'All Oriz tools', href: '/tools/' }],
 };
 
 export const footer: FooterProps = {
+  legal: [
+      { label: 'Privacy policy', href: '/legal/privacy/' },
+      { label: 'Terms of use', href: '/legal/terms/' },
+      { label: 'Cookies', href: '/legal/cookies/' },
+    ],
+    license: 'MIT',
   name: 'Oriz Learn',
   blurb: 'Free study aids. Your progress stays on your device.',
   sectionTitle: 'Learn',
